@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AFYA BACKUP</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(270deg, #a8e063, #56ab2f, #a8e063);
+      background-size: 600% 600%;
+      animation: herbalAnimation 18s ease infinite;
+      color: #fff;
+    }
+
+    @keyframes herbalAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.3);
+      font-size: 2em;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    header::before {
+      content: "🌱 ";
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.4em;
+      margin-bottom: 25px;
+      font-style: italic;
+      color: #e0ffe0;
+      text-shadow: 0 0 8px #6aff6a;
+    }
+
+    h3 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 8px 0;
+      padding: 10px 15px;
+      border-radius: 10px;
+    }
+
+    .group span {
+      font-weight: bold;
+    }
+
+    .group input {
+      flex: 1;
+      margin-left: 15px;
+      padding: 6px;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .group button {
+      margin-left: 10px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #56ab2f;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .group button:hover {
+      background: #3d7a23;
+    }
+
+    .locked {
+      background: rgba(0, 0, 0, 0.4) !important;
+    }
+  </style>
+</head>
+<body>
+  <header>AFYA BACKUP</header>
+  <div class="container">
+    <h2>AFYA BACKUPS BY Dr.HYASINTA</h2>
+    <h3>WhatsApp Group Number Registry</h3>
+    <div id="registry"></div>
+  </div>
+
+  <script>
+    const numbers = [
+      "+255 616 397 277", "+255 623 563 260", "+255 625 206 383", "+255 625 212 307",
+      "+255 627 510 254", "+255 628 512 568", "+255 628 656 469", "+255 629 046 604",
+      "+255 652 925 285", "+255 653 020 200", "+255 653 676 698", "+255 653 858 222",
+      "+255 654 457 824", "+255 655 274 287", "+255 656 017 883", "+255 673 924 278",
+      "+255 674 446 772", "+255 675 128 418", "+255 676 830 389", "+255 676 848 360",
+      "+255 677 265 129", "+255 678 757 793", "+255 681 111 084", "+255 683 283 858",
+      "+255 683 850 829", "+255 687 222 197", "+255 687 851 947", "+255 687 878 754",
+      "+255 692 248 567", "+255 692 863 501", "+255 693 993 827", "+255 710 699 190",
+      "+255 710 706 333", "+255 710 859 105", "+255 712 272 838", "+255 712 567 800",
+      "+255 712 628 570", "+255 713 253 156", "+255 714 437 782", "+255 715 351 761",
+      "+255 716 656 851", "+255 717 043 241", "+255 718 049 741", "+255 718 119 003",
+      "+255 719 210 661", "+255 719 755 546", "+255 741 338 175", "+255 741 456 393",
+      "+255 742 471 494", "+255 743 244 842", "+255 745 519 005", "+255 746 029 378",
+      "+255 746 076 843", "+255 746 478 467", "+255 747 517 355", "+255 748 460 856",
+      "+255 749 905 685", "+255 752 225 227", "+255 752 858 725", "+255 753 526 960",
+      "+255 754 031 753", "+255 754 664 792", "+255 754 999 198", "+255 755 437 129",
+      "+255 756 301 415", "+255 757 055 889", "+255 757 739 174", "+255 759 883 350",
+      "+255 759 990 020", "+255 762 518 266", "+255 763 736 496", "+255 764 695 922",
+      "+255 766 379 183", "+255 766 528 880", "+255 767 657 815", "+255 769 337 377",
+      "+255 769 673 713", "+255 769 797 742", "+255 783 296 853", "+255 783 307 282",
+      "+255 783 478 992", "+255 783 855 327", "+255 784 889 003", "+255 788 088 683",
+      "+255 789 177 073"
+    ];
+
+    const registryDiv = document.getElementById("registry");
+
+    numbers.forEach(number => {
+      const div = document.createElement("div");
+      div.className = "group";
+
+      const span = document.createElement("span");
+      span.textContent = number;
+
+      const input = document.createElement("input");
+      input.placeholder = "Enter your name";
+
+      const button = document.createElement("button");
+      button.textContent = "Save";
+
+      const savedName = localStorage.getItem(number);
+      if (savedName) {
+        input.value = savedName;
+        input.disabled = true;
+        button.disabled = true;
+        div.classList.add("locked");
+      }
+
+      button.addEventListener("click", () => {
+        if (input.value.trim() !== "") {
+          localStorage.setItem(number, input.value.trim());
+          input.disabled = true;
+          button.disabled = true;
+          div.classList.add("locked");
+        }
+      });
+
+      div.appendChild(span);
+      div.appendChild(input);
+      div.appendChild(button);
+      registryDiv.appendChild(div);
+    });
+  </script>
+</body>
+</html>
